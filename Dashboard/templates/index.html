@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Analytics | Cricket Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">🏏</span>
+            <div>
+                <h2>IPL ANALYTICS</h2>
+                <p>CRICKET INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="#team-section" class="nav-item" data-section="team-section">
+                <span>🏆</span> Teams
+            </a>
+
+            <a href="#player-section" class="nav-item" data-section="player-section">
+                <span>👤</span> Players
+            </a>
+
+            <a href="#match-section" class="nav-item" data-section="match-section">
+                <span>📊</span> Match Analysis
+            </a>
+
+            <a href="#venue-section" class="nav-item" data-section="venue-section">
+                <span>🏟️</span> Venues
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>IPL DATA ANALYTICS</p>
+            <span>2008 – 2025</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <p>Indian Premier League | Data Analytics Platform</p>
+            </div>
+
+            <div class="header-right">
+                <span class="live-indicator"></span>
+                <span>DATABASE CONNECTED</span>
+            </div>
+        </header>
+
+
+        <!-- ================================================= -->
+        <!-- OVERVIEW SECTION -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section active-section" id="overview">
+
+            <section class="welcome-section">
+                <div>
+                    <h2>IPL Cricket Analytics</h2>
+                    <p>
+                        Explore seasons, teams, players and match performance
+                        through interactive data visualizations.
+                    </p>
+                </div>
+
+                <div class="season-badge">SEASONS 2008–2025</div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Matches</span>
+                        <span class="stat-icon purple">🏏</span>
+                    </div>
+                    <h2 id="totalMatches">Loading...</h2>
+                    <p>Matches recorded</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Deliveries</span>
+                        <span class="stat-icon blue">⚡</span>
+                    </div>
+                    <h2 id="totalDeliveries">Loading...</h2>
+                    <p>Ball-by-ball records</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Seasons</span>
+                        <span class="stat-icon orange">📅</span>
+                    </div>
+                    <h2 id="totalSeasons">Loading...</h2>
+                    <p>IPL seasons covered</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Teams</span>
+                        <span class="stat-icon green">🏆</span>
+                    </div>
+                    <h2 id="totalTeams">Loading...</h2>
+                    <p>Unique participating franchises</p>
+                </div>
+
+            </section>
+
+            <section class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Matches Per Season</h3>
+                        <p>Season-wise IPL match distribution</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="seasonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Team Performance</h3>
+                        <p>Total matches won by teams</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="teamChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Runs Distribution</h3>
+                        <p>First innings vs second innings runs by season</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="runsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Wickets Analysis</h3>
+                        <p>Distribution by dismissal type</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="wicketChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Toss Impact</h3>
+                        <p>Match win percentage of toss winners by decision</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="tossChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Chasing vs Defending</h3>
+                        <p>Wins batting second compared with batting first</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chasingChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- PLAYERS SECTION -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section" id="player-section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Player Analytics</h2>
+                    <p>Explore individual batting and bowling performance across IPL seasons.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid player-stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Top Run Scorer</span>
+                        <span class="stat-icon purple">🏏</span>
+                    </div>
+                    <h2 id="topBatsmanName">Loading...</h2>
+                    <p id="topBatsmanRuns">Career runs</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Leading Wicket Taker</span>
+                        <span class="stat-icon blue">🎯</span>
+                    </div>
+                    <h2 id="topBowlerName">Loading...</h2>
+                    <p id="topBowlerWickets">Career wickets</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Players in Batting Data</span>
+                        <span class="stat-icon orange">👤</span>
+                    </div>
+                    <h2 id="totalBatters">Loading...</h2>
+                    <p>Unique batters</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Players in Bowling Data</span>
+                        <span class="stat-icon green">⚡</span>
+                    </div>
+                    <h2 id="totalBowlers">Loading...</h2>
+                    <p>Unique bowlers</p>
+                </div>
+
+            </div>
+
+            <div class="chart-card table-card">
+                <div class="section-toolbar">
+                    <div class="chart-heading">
+                        <h3>Player Search</h3>
+                        <p>Search for a player by name.</p>
+                    </div>
+
+                    <input type="text" id="playerSearch"
+                           class="search-input"
+                           placeholder="Search player...">
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Top 10 Run Scorers</h3>
+                        <p>Players ranked by total IPL runs</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="topBattersChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Top 10 Wicket Takers</h3>
+                        <p>Players ranked by bowler-credited wickets</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="topBowlersChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chart-card table-card">
+                <div class="chart-heading">
+                    <h3>Batting Leaderboard</h3>
+                    <p>Runs, average, strike rate and boundaries</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Runs</th>
+                                <th>Dismissals</th>
+                                <th>Average</th>
+                                <th>Strike Rate</th>
+                                <th>Fours</th>
+                                <th>Sixes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="battingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-card table-card">
+                <div class="chart-heading">
+                    <h3>Bowling Leaderboard</h3>
+                    <p>Wickets, economy and bowling average</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Wickets</th>
+                                <th>Overs</th>
+                                <th>Runs Conceded</th>
+                                <th>Economy</th>
+                                <th>Average</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bowlingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- TEAMS SECTION -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section" id="team-section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Team Analytics</h2>
+                    <p>Compare IPL franchises by matches played, wins and win percentage.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Franchises</span>
+                        <span class="stat-icon purple">🏆</span>
+                    </div>
+                    <h2 id="teamCount">Loading...</h2>
+                    <p>Teams in historical data</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Most Successful Team</span>
+                        <span class="stat-icon green">🥇</span>
+                    </div>
+                    <h2 id="bestTeamName">Loading...</h2>
+                    <p id="bestTeamWins">Total recorded wins</p>
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Team Wins Comparison</h3>
+                        <p>Total recorded wins by franchise</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="teamWinsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Team Win Percentage</h3>
+                        <p>Wins as a percentage of matches played</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="teamPercentageChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chart-card table-card">
+                <div class="chart-heading">
+                    <h3>Franchise Performance Table</h3>
+                    <p>Historical team performance across the dataset</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Team</th>
+                                <th>Matches</th>
+                                <th>Wins</th>
+                                <th>Losses*</th>
+                                <th>Win Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teamsTableBody"></tbody>
+                    </table>
+                </div>
+                <p class="table-note">
+                    *Losses are currently calculated as matches played minus wins.
+                    This includes tied and no-result matches until separately adjusted.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- MATCH ANALYSIS SECTION -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section" id="match-section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Match Analysis</h2>
+                    <p>Understand match outcomes, innings strategy and phase-wise performance.</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Types of Match Victories</h3>
+                        <p>Distribution of recorded match results</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Chasing vs Defending</h3>
+                        <p>Match wins based on batting order</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="matchChasingChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-heading">
+                    <h3>Phase-wise IPL Performance</h3>
+                    <p>Runs scored during powerplay, middle overs and death overs</p>
+                </div>
+                <div class="chart-container tall-chart">
+                    <canvas id="phaseRunsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Wickets by Match Phase</h3>
+                        <p>Dismissals during different innings phases</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="phaseWicketsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Run Rate by Match Phase</h3>
+                        <p>Average runs per six legal deliveries</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="phaseRateChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chart-card table-card">
+                <div class="chart-heading">
+                    <h3>Phase Statistics</h3>
+                    <p>Detailed runs, wickets and run rate by phase</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Runs</th>
+                                <th>Wickets</th>
+                                <th>Legal Balls</th>
+                                <th>Run Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="phaseTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- VENUES SECTION -->
+        <!-- ================================================= -->
+
+        <section class="dashboard-section" id="venue-section">
+
+            <div class="section-intro">
+                <div>
+                    <h2>Venue Analytics</h2>
+                    <p>Explore stadiums, match distribution and first-innings scoring patterns.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Venues</span>
+                        <span class="stat-icon purple">🏟️</span>
+                    </div>
+                    <h2 id="totalVenues">Loading...</h2>
+                    <p>Unique IPL venues</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Most Hosted Venue</span>
+                        <span class="stat-icon blue">📍</span>
+                    </div>
+                    <h2 id="mostHostedVenue">Loading...</h2>
+                    <p id="mostHostedMatches">Matches hosted</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Highest Average First Innings</span>
+                        <span class="stat-icon orange">🔥</span>
+                    </div>
+                    <h2 id="highestVenueName">Loading...</h2>
+                    <p id="highestVenueAverage">Average first-innings score</p>
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Matches by Venue</h3>
+                        <p>Top venues by number of IPL matches</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="venueMatchesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-heading">
+                        <h3>Average First-Innings Score</h3>
+                        <p>Average first-innings total by venue</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="venueAverageChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chart-card table-card">
+                <div class="chart-heading">
+                    <h3>Venue Statistics</h3>
+                    <p>Match count, total runs and scoring averages</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Venue</th>
+                                <th>Matches</th>
+                                <th>Total Runs</th>
+                                <th>Runs / Match</th>
+                                <th>Average 1st Innings</th>
+                                <th>Seasons Hosted</th>
+                            </tr>
+                        </thead>
+                        <tbody id="venuesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer>
+            IPL Cricket Analytics Dashboard
+            <br>
+            Built with HTML, CSS, JavaScript, Python Flask and MySQL
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
